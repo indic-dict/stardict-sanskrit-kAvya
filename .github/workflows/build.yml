@@ -47,6 +47,8 @@ jobs:
 #      with:
 #        github_token: ${{ secrets.GITHUB_TOKEN }}
 #        branch: gh-pages
+    - name: Remove local tarballs before gh-pages deploy
+      run: find . -name '*.tar.gz' -delete
     - name: Deploy
       id: deploy
       uses: peaceiris/actions-gh-pages@v3
